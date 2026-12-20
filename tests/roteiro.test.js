@@ -56,3 +56,10 @@ test('no celular, a página em foco n fica na abertura floor(n/2)', () => {
   assert.equal(focoParaAbertura(2), 1);
   assert.equal(focoParaAbertura(PAGINAS.length - 1), FOLHAS);
 });
+
+test('ordem do arquivo: Sites, depois Apps, por fim Jogos', () => {
+  assert.deepEqual(PAGINAS.filter(p => p.tipo === 'secao').map(p => p.secao), ['sites', 'apps', 'jogos']);
+  assert.deepEqual(ABAS.map(a => a.secao), ['indice', 'sites', 'apps', 'jogos', 'contato']);
+  assert.equal(PROJETOS[0].categoria, 'sites');
+  assert.equal(PROJETOS.at(-1).categoria, 'jogos');
+});

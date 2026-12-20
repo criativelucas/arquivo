@@ -2,7 +2,7 @@
 
 const p = (id, categoria, nome, url, texto, extra = {}) => ({ id, categoria, nome, url, texto, img: `cartas/${id}.webp`, ...extra });
 
-export const PROJETOS = [
+const TODOS = [
   p('primagnis', 'jogos', 'Primagnis', 'https://codex-primagnis.vercel.app/jogo',
     'Um jogo de tabuleiro em 3D num mundo movido pelo poder do plasma. Escolha uma facção, dispute territórios e chame os amigos para uma sala online.'),
   p('luzes-de-antioquia', 'jogos', 'A Luz de Antioquia', 'https://criativelucas.github.io/luzes-de-antioquia/',
@@ -41,6 +41,11 @@ export const PROJETOS = [
   p('eternos-planner', 'apps', 'Eternos Planner', 'https://eternos-planner.lovable.app',
     'Um planejador de casamento para casais. Tudo o que precisa ser decidido até o grande dia, organizado num só lugar.'),
 ];
+
+// Ordem do arquivo: sites, apps e, por fim, jogos. A numeração Nº 01… segue esta ordem.
+export const ORDEM = ['sites', 'apps', 'jogos'];
+export const PROJETOS = ORDEM.flatMap(c => TODOS.filter(p => p.categoria === c));
+
 
 export const CATEGORIAS = {
   jogos: { titulo: 'Jogos', cor: '#d0603f' },

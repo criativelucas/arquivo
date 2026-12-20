@@ -4,7 +4,7 @@
 // PAGINAS[1..2F] = as faces das F folhas: folha k tem frente 2k+1 e verso 2k+2
 // PAGINAS[última] = forro de dentro da contracapa (à direita depois da última folha)
 // Abertura k (0..F) = capa aberta + k folhas viradas: mostra PAGINAS[2k] à esquerda e PAGINAS[2k+1] à direita.
-import { PROJETOS, CATEGORIAS } from './dados.js';
+import { PROJETOS, CATEGORIAS, ORDEM } from './dados.js';
 
 const proj = cat => PROJETOS.filter(p => p.categoria === cat).map(p => ({ tipo: 'projeto', projeto: p }));
 const secao = (s, n) => ({ tipo: 'secao', secao: s, numero: n });
@@ -14,8 +14,8 @@ const secao = (s, n) => ({ tipo: 'secao', secao: s, numero: n });
 function montar() {
   const lista = [{ tipo: 'sobre' }, { tipo: 'indice' }];
   const naEsquerda = pag => { if (lista.length % 2 === 1) lista.push({ tipo: 'nota' }); lista.push(pag); };
-  for (const [s, n] of [['jogos', '02'], ['sites', '03'], ['apps', '04']]) {
-    naEsquerda(secao(s, n));
+  for (const [i, s] of ORDEM.entries()) {
+    naEsquerda(secao(s, String(i + 2).padStart(2, '0')));
     lista.push(...proj(s));
   }
   naEsquerda({ tipo: 'contato' });
@@ -38,11 +38,13 @@ export const focoParaAbertura = n => Math.floor(n / 2);
 const aberturaOnde = (teste) => focoParaAbertura(PAGINAS.findIndex(teste));
 
 // As cinco abas coloridas. Cada uma fica presa na folha que está por cima, à direita, na sua abertura.
+const COR = { jogos: '#ff6b4a', sites: '#ffc94a', apps: '#7fb8ff' };
 export const ABAS = [
   { numero: '01', secao: 'indice', titulo: 'Índice', cor: '#c8ff3e', abertura: 0 },
-  { numero: '02', secao: 'jogos', titulo: CATEGORIAS.jogos.titulo, cor: '#ff6b4a', abertura: aberturaOnde(p => p.secao === 'jogos') },
-  { numero: '03', secao: 'sites', titulo: CATEGORIAS.sites.titulo, cor: '#ffc94a', abertura: aberturaOnde(p => p.secao === 'sites') },
-  { numero: '04', secao: 'apps', titulo: CATEGORIAS.apps.titulo, cor: '#7fb8ff', abertura: aberturaOnde(p => p.secao === 'apps') },
+  ...ORDEM.map((s, i) => ({
+    numero: String(i + 2).padStart(2, '0'), secao: s, titulo: CATEGORIAS[s].titulo, cor: COR[s],
+    abertura: aberturaOnde(p => p.secao === s),
+  })),
   { numero: '05', secao: 'contato', titulo: 'Contato', cor: '#c9a7ff', abertura: aberturaOnde(p => p.tipo === 'contato') },
 ];
 

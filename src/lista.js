@@ -1,5 +1,5 @@
 // Versão em lista (sem 3D) e títulos das páginas para leitor de tela.
-import { PROJETOS, CATEGORIAS, CONTATO, MESA } from './dados.js';
+import { PROJETOS, CATEGORIAS, CONTATO, MESA, ORDEM } from './dados.js';
 import { PAGINAS } from './roteiro.js';
 
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
@@ -16,7 +16,7 @@ export function tituloPagina(n) {
 }
 
 export function htmlLista() {
-  const secoes = ['jogos', 'sites', 'apps'].map(cat => `
+  const secoes = ORDEM.map(cat => `
   <section>
     <h2>${CATEGORIAS[cat].titulo}${cat === 'jogos' ? ' <small>gratuitos</small>' : ''}</h2>
     <ul>${PROJETOS.filter(p => p.categoria === cat).map(p => `

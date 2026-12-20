@@ -465,13 +465,8 @@ function paginaIndice(ctx, L, A, u, pag, n, rec, rnd) {
   ctx.fillText('JOGOS · SITES · APPS · DESIGN', 9 * u, 51.5 * u);
 
   const qtos = c => `${PROJETOS.filter(p => p.categoria === c).length} projetos`;
-  const linhas = [
-    [ABAS[0], 'Índice', ''],
-    [ABAS[1], 'Jogos', qtos('jogos')],
-    [ABAS[2], 'Sites', qtos('sites')],
-    [ABAS[3], 'Apps', qtos('apps')],
-    [ABAS[4], 'Contato & apoio', 'WhatsApp · Pix'],
-  ];
+  const linhas = ABAS.map(aba =>
+    aba.secao === 'indice' ? [aba, 'Índice', ''] : aba.secao === 'contato' ? [aba, 'Contato & apoio', 'WhatsApp · Pix'] : [aba, aba.titulo, qtos(aba.secao)]);
   ctx.fillStyle = 'rgba(0,0,0,0.25)'; ctx.fillRect(8 * u, 62 * u, L - 16 * u, Math.max(1, 0.1 * u));
   linhas.forEach(([aba, nome, info], i) => {
     const y = 70 * u + i * 9 * u;
@@ -515,8 +510,20 @@ function paginaSobre(ctx, L, A, u, pag, n, rec, rnd) {
       const y = 24 * u + i * 4.6 * u;
       fonte(ctx, 500, 1.6 * u, MONO, 0.25 * u); ctx.fillStyle = CINZA; ctx.fillText(k, 4 * u, y);
       fonte(ctx, 400, 2.3 * u, MONO, 0); ctx.fillStyle = TINTA; ctx.fillText(v, 20 * u, y);
-      ctx.fillStyle = 'rgba(0,0,0,0.15)'; ctx.fillRect(20 * u, y + 1.1 * u, cw - 24 * u, Math.max(1, 0.08 * u));
+      ctx.fillStyle = 'rgba(0,0,0,0.15)'; ctx.fillRect(20 * u, y + 1.1 * u, cw - 50 * u, Math.max(1, 0.08 * u));
     });
+    if (rec.foto) {
+      const fw = 22 * u, fh = fw * 4 / 3, fx = cw - fw - 5 * u, fy = 10 * u;
+      girado(ctx, fx + fw / 2, fy + fh / 2, 0.045, () => {
+        sombra(ctx, u, 1);
+        ctx.fillStyle = '#fbfaf6'; ctx.fillRect(-fw / 2 - u, -fh / 2 - u, fw + 2 * u, fh + 2 * u);
+        semSombra(ctx);
+        const img = rec.foto, k = Math.max(fw / img.width, fh / img.height);
+        const sw = fw / k, sh = fh / k;
+        ctx.drawImage(img, (img.width - sw) / 2, Math.min(img.height - sh, img.height * 0.08), sw, sh, -fw / 2, -fh / 2, fw, fh);
+      });
+      clipe(ctx, fx + fw * 0.7, fy - 4.5 * u, 0.1, u);
+    }
     fonte(ctx, 400, 2.05 * u, MONO, 0); ctx.fillStyle = '#2a2a2a';
     quebrar(ctx, MESA[0].texto, cw - 8 * u).forEach((l, i) => ctx.fillText(l, 4 * u, 47 * u + i * 3.2 * u));
   });
@@ -709,7 +716,7 @@ export async function carregarRecursos() {
     img.src = src;
   });
   const pares = await Promise.all(PROJETOS.map(async p => [p.id, await carrega(p.img)]));
-  return { imgs: Object.fromEntries(pares), pix: await carrega('pix.svg') };
+  return { imgs: Object.fromEntries(pares), pix: await carrega('pix.svg'), foto: await carrega('sobre/lucas.webp') };
 }
 
 // Espera as fontes da página (com limite): sem elas, o canvas desenharia com a fonte reserva.
