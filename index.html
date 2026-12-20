@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Lucas Antonio · Arquivo</title>
+  <meta name="description" content="O arquivo de projetos de Lucas Antonio: um fichário para abrir, folhear e experimentar. Jogos gratuitos, sites e apps.">
+  <meta name="theme-color" content="#0b0b0c">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/src/estilo.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Caveat:wght@600&family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+  <canvas id="cena" aria-hidden="true"></canvas>
+
+  <header class="topo">
+    <p class="marca">Lucas Antonio <span>arquivo 2026</span></p>
+    <p class="dica" id="dica">carregando o arquivo…</p>
+    <button class="lista-botao" id="ver-lista">ver em lista</button>
+  </header>
+
+  <div class="carregando" id="carregando" aria-hidden="true">
+    <span>abrindo o arquivo</span><i></i>
+  </div>
+
+  <div class="painel" id="painel" hidden>
+    <p class="legenda" id="legenda" hidden></p>
+    <div class="nesta" id="nesta" aria-label="Links desta página"></div>
+    <nav class="abas" aria-label="Seções do fichário">
+      <button class="seta" id="voltar" aria-label="Página anterior">‹</button>
+      <div class="abas-lista" id="abas"></div>
+      <button class="seta" id="avancar" aria-label="Próxima página">›</button>
+    </nav>
+  </div>
+
+  <p class="so-leitor" id="anuncio" aria-live="polite"></p>
+  <div class="aviso" id="aviso" role="status"></div>
+
+  <main id="lista">
+<!--LISTA-->
+  </main>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
