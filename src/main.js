@@ -1,5 +1,5 @@
 // Liga o fichário 3D à interface: abas, setas, links da página aberta, Pix e a versão em lista.
-import { ABAS, PAGINAS } from './roteiro.js';
+import { ABAS, PAGINAS, FOLHAS } from './roteiro.js';
 import { CONTATO } from './dados.js';
 import { tituloPagina } from './lista.js';
 
@@ -71,7 +71,7 @@ function mudou(est) {
   botoes.forEach(x => x.b.setAttribute('aria-current', String(x === atual)));
   atual.b.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   $('voltar').disabled = est.abertura < 0;
-  $('avancar').disabled = est.abertura >= 10 && (!celular || est.foco % 2 === 1);
+  $('avancar').disabled = est.abertura >= FOLHAS && (!celular || est.foco % 2 === 1);
 
   // links do que está aberto agora (os mesmos carimbos e fotos clicáveis da página)
   // (página com muitos links, como a tira de Bastidores, fica sem botões: os quadros já são clicáveis)

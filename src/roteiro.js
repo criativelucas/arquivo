@@ -1,26 +1,31 @@
 // A ordem das páginas do fichário. Tudo que é 3D e tudo que é lista simples sai daqui.
 //
 // PAGINAS[0]  = forro de dentro da capa (aparece à esquerda quando o fichário abre)
-// PAGINAS[1..20] = as 20 faces das 10 folhas: folha k tem frente 2k+1 e verso 2k+2
-// PAGINAS[21] = forro de dentro da contracapa (à direita depois da última folha)
-// Abertura k (0..10) = capa aberta + k folhas viradas: mostra PAGINAS[2k] à esquerda e PAGINAS[2k+1] à direita.
+// PAGINAS[1..2F] = as faces das F folhas: folha k tem frente 2k+1 e verso 2k+2
+// PAGINAS[última] = forro de dentro da contracapa (à direita depois da última folha)
+// Abertura k (0..F) = capa aberta + k folhas viradas: mostra PAGINAS[2k] à esquerda e PAGINAS[2k+1] à direita.
 import { PROJETOS, CATEGORIAS } from './dados.js';
 
 const proj = cat => PROJETOS.filter(p => p.categoria === cat).map(p => ({ tipo: 'projeto', projeto: p }));
 const secao = (s, n) => ({ tipo: 'secao', secao: s, numero: n });
 
-export const PAGINAS = [
-  { tipo: 'sobre' },
-  { tipo: 'indice' },
-  secao('jogos', '02'), ...proj('jogos'),
-  secao('sites', '03'), ...proj('sites'),
-  { tipo: 'bastidores' },
-  secao('apps', '04'), ...proj('apps'),
-  { tipo: 'contato' },
-  { tipo: 'apoiar' },
-  { tipo: 'fim' },
-  { tipo: 'contracapa' },
-];
+// Monta a sequência e encaixa uma página "nota" onde for preciso para que divisórias e contato
+// caiam sempre à esquerda, e o último verso fique antes da contracapa. Projeto novo não desalinha nada.
+function montar() {
+  const lista = [{ tipo: 'sobre' }, { tipo: 'indice' }];
+  const naEsquerda = pag => { if (lista.length % 2 === 1) lista.push({ tipo: 'nota' }); lista.push(pag); };
+  for (const [s, n] of [['jogos', '02'], ['sites', '03'], ['apps', '04']]) {
+    naEsquerda(secao(s, n));
+    lista.push(...proj(s));
+  }
+  naEsquerda({ tipo: 'contato' });
+  lista.push({ tipo: 'apoiar' });
+  naEsquerda({ tipo: 'bastidores' });
+  lista.push({ tipo: 'contracapa' });
+  return lista;
+}
+
+export const PAGINAS = montar();
 
 export const FOLHAS = (PAGINAS.length - 2) / 2;
 

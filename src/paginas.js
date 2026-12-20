@@ -401,13 +401,13 @@ function paginaProjeto(ctx, L, A, u, pag, n, rec, rnd) {
   const linhasRecibo = [
     'FICHA TÉCNICA', '-',
     ['TIPO', TIPO[p.categoria]],
-    p.categoria === 'jogos' ? ['ACESSO', 'GRÁTIS'] : p.categoria === 'sites' ? ['PARA', 'CLIENTE'] : ['USO', 'DIÁRIO'],
+    p.categoria === 'jogos' ? ['ACESSO', 'GRÁTIS'] : p.categoria === 'sites' ? ['PARA', p.para || 'CLIENTE'] : ['USO', 'DIÁRIO'],
     ['SITUAÇÃO', 'NO AR'],
     ['ONDE', 'NAVEGADOR'], '-',
     'TOQUE NO CARIMBO ↗',
   ];
   recibo(ctx, 65 * u, 96 * u, 28 * u, linhasRecibo, 0.025 + rnd() * 0.02, u, rnd, `LA-2026-${num}`);
-  aMao(ctx, NOTA[p.categoria], 9 * u, 92.4 * u, -0.025, u, 2.8);
+  aMao(ctx, p.nota || NOTA[p.categoria], 9 * u, 92.4 * u, -0.025, u, 2.8);
 
   rodapePagina(ctx, L, A, u, n);
   return alvos;
@@ -447,7 +447,7 @@ function paginaSecao(ctx, L, A, u, pag, n, rec, rnd) {
   });
 
   if (pag.secao === 'jogos') adesivo(ctx, 'TODOS GRATUITOS', 70 * u, 20 * u, '#c8ff3e', 0.16, u, 2.3);
-  fita(ctx, L - 14 * u, A - 18 * u, 18 * u, 5 * u, -0.5, 'rgba(255,255,255,0.45)', rnd);
+  fita(ctx, L - 14 * u, A - 6 * u, 18 * u, 5 * u, -0.3, 'rgba(255,255,255,0.45)', rnd);
   rodapePagina(ctx, L, A, u, n);
   return alvos;
 }
@@ -464,11 +464,12 @@ function paginaIndice(ctx, L, A, u, pag, n, rec, rnd) {
   ctx.fillStyle = CINZA;
   ctx.fillText('JOGOS · SITES · APPS · DESIGN', 9 * u, 51.5 * u);
 
+  const qtos = c => `${PROJETOS.filter(p => p.categoria === c).length} projetos`;
   const linhas = [
     [ABAS[0], 'Índice', ''],
-    [ABAS[1], 'Jogos', '5 projetos'],
-    [ABAS[2], 'Sites', '4 projetos'],
-    [ABAS[3], 'Apps', '3 projetos'],
+    [ABAS[1], 'Jogos', qtos('jogos')],
+    [ABAS[2], 'Sites', qtos('sites')],
+    [ABAS[3], 'Apps', qtos('apps')],
     [ABAS[4], 'Contato & apoio', 'WhatsApp · Pix'],
   ];
   ctx.fillStyle = 'rgba(0,0,0,0.25)'; ctx.fillRect(8 * u, 62 * u, L - 16 * u, Math.max(1, 0.1 * u));
@@ -545,40 +546,41 @@ function paginaBastidores(ctx, L, A, u, pag, n, rec, rnd) {
   ctx.fillText('Bastidores', 7 * u, 19 * u);
   aMao(ctx, 'tudo o que está neste arquivo', 9 * u, 25 * u, -0.02, u, 3, TINTA);
 
-  // tira de contato com os 12 projetos (cada quadro abre o projeto)
-  const tx = 6 * u, ty = 31 * u, tw = L - 12 * u, cols = 4, rows = 3;
-  const qw = (tw - 6 * u) / cols, qh = qw * 0.75;
-  const th = rows * (qh + 3 * u) + 5 * u;
+  // tira de contato com todos os projetos (cada quadro abre o projeto)
+  const cols = PROJETOS.length > 12 ? 5 : 4, rows = Math.ceil(PROJETOS.length / cols);
+  const tx = 6 * u, ty = 30 * u, tw = L - 12 * u;
+  const qw = (tw - 6 * u) / cols, qh = qw * 0.75, passo = qh + 2.6 * u;
+  const th = rows * passo + 4.6 * u;
   girado(ctx, tx + tw / 2, ty + th / 2, 0.012, () => {
     ctx.translate(-tw / 2, -th / 2);
     sombra(ctx, u, 1.2); ctx.fillStyle = '#121212'; ctx.fillRect(0, 0, tw, th); semSombra(ctx);
     ctx.fillStyle = '#f0e6c8';
     for (let x = 1.5 * u; x < tw - u; x += 3 * u) { ctx.fillRect(x, 0.6 * u, 1.4 * u, 1.2 * u); ctx.fillRect(x, th - 1.8 * u, 1.4 * u, 1.2 * u); }
     PROJETOS.forEach((p, i) => {
-      const c = i % cols, r = Math.floor(i / cols);
-      const x = 3 * u + c * qw, y = 3 * u + r * (qh + 3 * u);
+      const x = 3 * u + (i % cols) * qw, y = 3 * u + Math.floor(i / cols) * passo;
       const img = rec.imgs[p.id];
       if (img) ctx.drawImage(img, x + 0.4 * u, y, qw - 0.8 * u, qh);
       else { ctx.fillStyle = corDaSecao(p.categoria); ctx.fillRect(x + 0.4 * u, y, qw - 0.8 * u, qh); }
-      fonte(ctx, 500, 1.15 * u, MONO, 0.15 * u); ctx.fillStyle = '#f0b84a';
-      ctx.fillText(`${numeroDoProjeto(p)}A`, x + 0.6 * u, y + qh + 1.9 * u);
+      fonte(ctx, 500, 1.1 * u, MONO, 0.15 * u); ctx.fillStyle = '#f0b84a';
+      ctx.fillText(`${numeroDoProjeto(p)}A`, x + 0.6 * u, y + qh + 1.8 * u);
     });
   });
   PROJETOS.forEach((p, i) => {
-    const c = i % cols, r = Math.floor(i / cols);
-    alvos.push({ x: tx + 3 * u + c * qw, y: ty + 3 * u + r * (qh + 3 * u), w: qw, h: qh, acao: 'link', url: p.url, rotulo: `Experimentar ${p.nome}` });
+    alvos.push({ x: tx + 3 * u + (i % cols) * qw, y: ty + 3 * u + Math.floor(i / cols) * passo, w: qw, h: qh, acao: 'link', url: p.url, rotulo: `Experimentar ${p.nome}` });
   });
 
-  const yr = ty + th + 6 * u;
+  const qtos = c => String(PROJETOS.filter(p => p.categoria === c).length);
+  const yr = ty + th + 5 * u;
   recibo(ctx, 8 * u, yr, 38 * u, [
     'RECIBO DO ESTÚDIO', '-',
-    ['PROJETOS', '12'], ['JOGOS GRÁTIS', '5'], ['SITES NO AR', '4'], ['APPS', '3'], '-',
+    ['PROJETOS', String(PROJETOS.length)], ['JOGOS GRÁTIS', qtos('jogos')], ['SITES NO AR', qtos('sites')], ['APPS', qtos('apps')], '-',
     ['TOTAL', 'MUITAS IDEIAS'],
   ], -0.03, u, rnd, 'OBRIGADO PELA VISITA');
   fita(ctx, 27 * u, yr - 0.5 * u, 13 * u, 4 * u, 0.08, 'rgba(255,255,255,0.5)', rnd);
-  adesivo(ctx, 'FEITO EM MANAUS', 72 * u, yr + 8 * u, '#ff6b4a', 0.14, u, 2.2);
-  aMao(ctx, 'próximo projeto:\ntalvez o seu? →', 55 * u, yr + 24 * u, -0.05, u, 3.8);
-  alvos.push({ x: 53 * u, y: yr + 19 * u, w: 40 * u, h: 11 * u, acao: 'ir', abertura: ABAS[4].abertura, rotulo: 'Ir para contato' });
+  adesivo(ctx, 'FEITO EM MANAUS', 72 * u, yr + 4 * u, '#ff6b4a', 0.14, u, 2.2);
+  aMao(ctx, 'próximo projeto:\ntalvez o seu? →', 54 * u, yr + 15 * u, -0.05, u, 3.4);
+  alvos.push({ x: 52 * u, y: yr + 10 * u, w: 40 * u, h: 10 * u, acao: 'ir', abertura: ABAS[4].abertura, rotulo: 'Ir para contato' });
+  alvos.push({ ...carimbo(ctx, 80 * u, Math.min(yr + 31 * u, A - 12 * u), 7.5 * u, 'VOLTAR À CAPA · FECHAR · ', '↺', '#1b1b1b', 0.1, u, rnd), acao: 'ir', abertura: -1, rotulo: 'Fechar o fichário' });
   rodapePagina(ctx, L, A, u, n);
   return alvos;
 }
@@ -639,14 +641,12 @@ function paginaApoiar(ctx, L, A, u, pag, n, rec, rnd) {
   return alvos;
 }
 
-function paginaFim(ctx, L, A, u, pag, n, rec, rnd) {
-  papel(ctx, L, A, u, 'branco', rnd);
-  const alvos = [];
-  aMao(ctx, 'fim do arquivo.', L / 2 - 16 * u, A * 0.42, -0.04, u, 5, TINTA);
-  fonte(ctx, 500, 1.6 * u, MONO, 0.3 * u); ctx.fillStyle = CINZA; ctx.textAlign = 'center';
-  ctx.fillText('© 2026 LUCAS ANTONIO · MANAUS, AM', L / 2, A * 0.5); ctx.textAlign = 'left';
-  alvos.push({ ...carimbo(ctx, L * 0.34, A * 0.64, 10 * u, 'VOLTAR À CAPA · FECHAR · ', '↺', '#1b1b1b', 0.1, u, rnd), acao: 'ir', abertura: -1, rotulo: 'Fechar o fichário' });
-  alvos.push({ ...carimbo(ctx, L * 0.66, A * 0.66, 10 * u, 'VER O ÍNDICE · ÍNDICE · ', '01', '#2141c8', -0.12, u, rnd), acao: 'ir', abertura: 0, rotulo: 'Ir para o índice' });
+// Página de encaixe: só aparece quando a contagem de projetos pede uma página a mais.
+function paginaNota(ctx, L, A, u, pag, n, rec, rnd) {
+  papel(ctx, L, A, u, 'quadriculado', rnd);
+  cabecalho(ctx, L, u, 'LUCAS ANTONIO — ARQUIVO 2026', 'RESERVADO');
+  aMao(ctx, 'página reservada\npara o próximo projeto.', 12 * u, A * 0.42, -0.04, u, 5, TINTA);
+  const alvos = [{ ...carimbo(ctx, L * 0.66, A * 0.62, 10 * u, 'VAMOS CONVERSAR · CONTATO · ', '↗', '#1f9d55', -0.1, u, rnd), acao: 'ir', abertura: ABAS[4].abertura, rotulo: 'Ir para contato' }];
   rodapePagina(ctx, L, A, u, n);
   return alvos;
 }
@@ -664,7 +664,7 @@ function paginaContracapa(ctx, L, A, u, pag, n, rec, rnd) {
 
 const PINTORES = {
   projeto: paginaProjeto, secao: paginaSecao, indice: paginaIndice, sobre: paginaSobre,
-  bastidores: paginaBastidores, contato: paginaContato, apoiar: paginaApoiar, fim: paginaFim, contracapa: paginaContracapa,
+  bastidores: paginaBastidores, contato: paginaContato, apoiar: paginaApoiar, nota: paginaNota, contracapa: paginaContracapa,
 };
 
 // Pinta a página n (índice em PAGINAS) num canvas de largura L. Devolve { canvas, alvos } (alvos em 0..1).

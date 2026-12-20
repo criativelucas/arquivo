@@ -11,7 +11,7 @@ export function tituloPagina(n) {
     projeto: () => p.projeto.nome,
     secao: () => `Seção ${CATEGORIAS[p.secao].titulo}`,
     indice: () => 'Índice', sobre: () => 'Sobre mim', bastidores: () => 'Bastidores',
-    contato: () => 'Contato', apoiar: () => 'Apoiar', fim: () => 'Fim do arquivo', contracapa: () => 'Contracapa',
+    contato: () => 'Contato', apoiar: () => 'Apoiar', nota: () => 'Página reservada', contracapa: () => 'Contracapa',
   }[p.tipo]();
 }
 
