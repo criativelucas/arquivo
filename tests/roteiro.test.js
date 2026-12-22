@@ -2,9 +2,9 @@ import test from 'node:test'; import assert from 'node:assert/strict';
 import { PAGINAS, FOLHAS, ABAS, folhaDaFrente, folhaDoVerso, ladoEsquerdo, ladoDireito, focoParaAbertura } from '../src/roteiro.js';
 import { PROJETOS } from '../src/dados.js';
 
-test('17 projetos: 7 jogos, 7 sites, 3 apps', () => {
+test('18 projetos: 7 jogos, 7 sites, 4 apps', () => {
   const n = c => PROJETOS.filter(p => p.categoria === c).length;
-  assert.deepEqual([PROJETOS.length, n('jogos'), n('sites'), n('apps')], [17, 7, 7, 3]);
+  assert.deepEqual([PROJETOS.length, n('jogos'), n('sites'), n('apps')], [18, 7, 7, 4]);
 });
 
 test('forro da capa, faces das folhas, forro da contracapa', () => {

@@ -34,6 +34,9 @@ const TODOS = [
     'Este mesmo arquivo em outra versão: escura, tipográfica, com a prévia de cada projeto aparecendo quando você passa o mouse.',
     { nota: 'a outra versão deste arquivo', para: 'PORTFÓLIO' }),
 
+  p('colisor', 'apps', 'Colisor de estudos', 'https://criativelucas.github.io/colisor/',
+    'Um arquivo de estudos em disquetes 3D transparentes. Escolha duas notas de áreas distantes, ligue uma à outra e veja nascer uma ideia nova.',
+    { nota: 'uma ideia nasce do encontro de duas' }),
   p('faith-steps', 'apps', 'Faith Steps', 'https://criativelucas.github.io/faith-steps/',
     'Hábitos cristãos com cara de jogo. Seu personagem cresce a cada passo de fé que você dá no dia.'),
   p('jornada-biblia', 'apps', 'Jornada Bíblica', 'https://jornadabiblia.lovable.app/',
