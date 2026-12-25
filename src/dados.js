@@ -18,6 +18,9 @@ const TODOS = [
   p('terra-brasilis', 'jogos', 'Terra Brasilis', 'https://criativelucas.github.io/terra-brasilis/',
     'Estratégia em pixel art: unifique os 27 estados do Brasil ao lado de líderes históricos. Tem campanhas, partida a dois e desafio do dia.'),
 
+  p('kurzgesagt', 'sites', 'Kurzgesagt (conceito)', 'https://criativelucas.github.io/kurzgesagt-concept/',
+    'Um site imaginado para o canal de ciência Kurzgesagt, sem vínculo com a empresa. Role a página e caia da borda do universo até o coração de um átomo.',
+    { nota: 'conceito · sem vínculo com eles', para: 'CONCEITO' }),
   p('medrado', 'sites', 'Medrado de Mello', 'https://medrado-de-mello.vercel.app',
     'Site de um escritório de advocacia em Manaus. Apresenta os sócios, as áreas de atuação e deixa a conversa com um advogado a um toque de distância.'),
   p('cpda', 'sites', 'Laboratório CPDA', 'https://lab-cpda.vercel.app',

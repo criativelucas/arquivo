@@ -424,15 +424,16 @@ function paginaSecao(ctx, L, A, u, pag, n, rec, rnd) {
   ctx.strokeText(aba.numero, 7 * u, 50 * u);
   fonte(ctx, 800, 15 * u, GROT, -0.6 * u);
   ctx.fillStyle = TINTA; ctx.fillText(aba.titulo.toUpperCase(), 7 * u, 68 * u);
-  const sub = { jogos: 'todos gratuitos, direto no navegador', sites: 'feitos para clientes de verdade', apps: 'para usar todo dia' }[pag.secao];
+  const sub = { jogos: 'todos gratuitos, direto no navegador', sites: 'clientes de verdade e ideias próprias', apps: 'para usar todo dia' }[pag.secao];
   aMao(ctx, sub + ' ✶', 8 * u, 77 * u, -0.03, u, 3.6, TINTA);
 
   const itens = PROJETOS.filter(p => p.categoria === pag.secao);
   fonte(ctx, 500, 1.6 * u, MONO, 0.25 * u);
   ctx.fillStyle = 'rgba(0,0,0,0.55)'; ctx.fillText('NESTA SEÇÃO', 8 * u, 90 * u);
   ctx.fillStyle = 'rgba(0,0,0,0.35)'; ctx.fillRect(8 * u, 91.5 * u, L - 16 * u, Math.max(1, 0.1 * u));
+  const passo = Math.min(5.2, 31.2 / (itens.length - 1)) * u; // mais de 7 itens: aperta as linhas para não encostar na fita
   itens.forEach((p, i) => {
-    const y = 97.5 * u + i * 5.2 * u;
+    const y = 97.5 * u + i * passo;
     const alvoAbertura = focoParaAbertura(PAGINAS.findIndex(q => q.projeto === p));
     fonte(ctx, 500, 1.8 * u, MONO, 0.1 * u); ctx.fillStyle = 'rgba(0,0,0,0.55)';
     ctx.fillText(`Nº ${numeroDoProjeto(p)}`, 8 * u, y);
@@ -443,7 +444,7 @@ function paginaSecao(ctx, L, A, u, pag, n, rec, rnd) {
     ctx.textAlign = 'right'; ctx.fillText(`p. ${String(PAGINAS.findIndex(q => q.projeto === p)).padStart(2, '0')}`, L - 8 * u, y); ctx.textAlign = 'left';
     ctx.fillStyle = 'rgba(0,0,0,0.3)';
     for (let d = 18 * u + w + 1.2 * u; d < L - 15 * u; d += 1.1 * u) ctx.fillRect(d, y - 0.3 * u, 0.25 * u, 0.25 * u);
-    alvos.push({ x: 7 * u, y: y - 3.6 * u, w: L - 14 * u, h: 5 * u, acao: 'ir', abertura: alvoAbertura, rotulo: `Ir para ${p.nome}` });
+    alvos.push({ x: 7 * u, y: y - 0.7 * passo, w: L - 14 * u, h: 0.96 * passo, acao: 'ir', abertura: alvoAbertura, rotulo: `Ir para ${p.nome}` });
   });
 
   if (pag.secao === 'jogos') adesivo(ctx, 'TODOS GRATUITOS', 70 * u, 20 * u, '#c8ff3e', 0.16, u, 2.3);
