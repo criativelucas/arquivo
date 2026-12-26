@@ -18,6 +18,9 @@ const TODOS = [
   p('terra-brasilis', 'jogos', 'Terra Brasilis', 'https://criativelucas.github.io/terra-brasilis/',
     'Estratégia em pixel art: unifique os 27 estados do Brasil ao lado de líderes históricos. Tem campanhas, partida a dois e desafio do dia.'),
 
+  p('bibleproject', 'sites', 'BibleProject (conceito)', 'https://criativelucas.github.io/bibleproject-concept/pt.html',
+    'Um site imaginado para o BibleProject, sem vínculo com eles. Um fio dourado atravessa quinze páginas ilustradas e conta a Bíblia como uma história só, que leva a Jesus.',
+    { nota: 'conceito · sem vínculo com eles', para: 'CONCEITO' }),
   p('kurzgesagt', 'sites', 'Kurzgesagt (conceito)', 'https://criativelucas.github.io/kurzgesagt-concept/',
     'Um site imaginado para o canal de ciência Kurzgesagt, sem vínculo com a empresa. Role a página e caia da borda do universo até o coração de um átomo.',
     { nota: 'conceito · sem vínculo com eles', para: 'CONCEITO' }),
